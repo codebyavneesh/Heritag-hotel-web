@@ -17,36 +17,13 @@ import {
   Star,
   X,
 } from 'lucide-react'
+import { galleryCategories, galleryItems, hotel, photos } from './siteContent.js'
 
-const phoneNumber = '+918960306353'
-const displayPhone = '+91 89603 06353'
-const address = 'Sanjarpur, Khand Wari, Azamgarh, Uttar Pradesh 223227'
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`The Heritage Marriage Hall & Hotel, ${address}`)}`
-
-const photos = {
-  exterior: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=82',
-  hero: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2200&q=85',
-  room: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=82',
-  roomDetail: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=82',
-  wedding: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85',
-  hall: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=82',
-  celebration: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=82',
-  detail: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=82',
-}
-
-const galleryItems = [
-  { title: 'A grand arrival', category: 'Hotel Exterior', image: photos.exterior, shape: 'portrait' },
-  { title: 'A place to settle in', category: 'Rooms', image: photos.room, shape: 'landscape' },
-  { title: 'The celebration begins', category: 'Marriage Hall', image: photos.hall, shape: 'square' },
-  { title: 'Every detail, considered', category: 'Wedding Decorations', image: photos.wedding, shape: 'landscape' },
-  { title: 'Gathered together', category: 'Events', image: photos.celebration, shape: 'portrait' },
-  { title: 'A quiet moment', category: 'Rooms', image: photos.detail, shape: 'square' },
-]
-
-const galleryCategories = ['All moments', 'Hotel Exterior', 'Rooms', 'Marriage Hall', 'Wedding Decorations', 'Events']
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.name}, ${hotel.address.full}`)}`
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${hotel.name}, ${hotel.address.full}`)}`
 
 function openWhatsApp(message) {
-  const url = `https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent(message)}`
+  const url = `https://wa.me/${hotel.phone.whatsapp}?text=${encodeURIComponent(message)}`
   window.open(url, '_blank', 'noopener,noreferrer')
 }
 
@@ -115,14 +92,14 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="demo-banner">
         <span className="demo-dot" />
-        Unofficial demo website <span className="demo-divider">·</span> Imagery shown is illustrative, not of the property
+        {hotel.demoNotice} <span className="demo-divider">·</span> Imagery shown is illustrative, not of the property
       </div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="The Heritage home" onClick={closeMenu}>
           <span className="brand-mark"><Flower2 size={26} strokeWidth={1.2} /></span>
           <span className="brand-copy">
-            <span className="brand-name">The Heritage</span>
-            <span className="brand-subtitle">MARRIAGE HALL & HOTEL</span>
+            <span className="brand-name">{hotel.shortName}</span>
+            <span className="brand-subtitle">{hotel.businessLine}</span>
           </span>
         </a>
         <button
@@ -149,7 +126,6 @@ function App() {
             className="hero-image"
             src={photos.hero}
             alt="Illustrative image of an elegantly arranged celebration venue"
-            fetchPriority="high"
             onError={hideUnavailableImage}
           />
           <div className="hero-shade" />
@@ -269,7 +245,7 @@ function App() {
             <p>Share a few details and we’ll prepare your enquiry in WhatsApp, ready for you to send to The Heritage team.</p>
             <div className="enquiry-direct">
               <span className="round-icon"><MessageCircle size={18} /></span>
-              <div><span>Prefer a conversation?</span><a href={`tel:${phoneNumber}`}>{displayPhone}</a></div>
+              <div><span>Prefer a conversation?</span><a href={`tel:${hotel.phone.tel}`}>{hotel.phone.display}</a></div>
             </div>
           </div>
           <form className="enquiry-form reveal" onSubmit={(event) => sendForm(event, 'wedding')}>
@@ -298,7 +274,7 @@ function App() {
             <div><SectionEyebrow>Little glimpses</SectionEyebrow><h2>A sense of <em>the place.</em></h2></div>
             <span className="section-index">04 / A VISUAL NOTE</span>
           </div>
-          <div className="gallery-notice"><span>Illustrative imagery</span> These images suggest the atmosphere only and are not photographs of The Heritage. Property photography to be added after owner approval.</div>
+          <div className="gallery-notice"><span>{hotel.imageryNotice}</span> These images suggest the atmosphere only and are not photographs of The Heritage. Property photography to be added after owner approval.</div>
           <div className="gallery-filters" role="group" aria-label="Filter gallery">
             {galleryCategories.map((category) => (
               <button
@@ -325,8 +301,8 @@ function App() {
             <img src={photos.hall} alt="Illustrative image of a decorated banquet space" loading="lazy" onError={hideUnavailableImage} />
             <span className="image-tag">Illustrative image</span>
             <div className="rating-badge">
-              <span><Star size={15} fill="currentColor" /> 4.8 / 5</span>
-              <small>23 reviews · Google Hotels listing</small>
+              <span><Star size={15} fill="currentColor" /> {hotel.rating.score}</span>
+              <small>{hotel.rating.reviewCount} reviews · {hotel.rating.source}</small>
             </div>
           </div>
           <div className="story-copy reveal">
@@ -335,7 +311,7 @@ function App() {
             <h2>Made for warm<br /><em>welcomes.</em></h2>
             <p>The Heritage Marriage Hall & Hotel is in Sanjarpur, Azamgarh — a place to stay, gather and celebrate. Come by for a visit or speak with our team about what you have in mind.</p>
             <div className="story-details">
-              <span><MapPin size={16} /> Sanjarpur, Azamgarh</span>
+              <span><MapPin size={16} /> {hotel.address.short}</span>
               <span><Clock3 size={16} /> Hours: please confirm with the property</span>
             </div>
             <a className="text-link" href={mapsUrl} target="_blank" rel="noreferrer">Find us on Google Maps <ArrowUpRight size={16} /></a>
@@ -349,9 +325,9 @@ function App() {
           </div>
           <div className="contact-grid">
             <div className="contact-details reveal">
-              <a className="contact-method" href={`tel:${phoneNumber}`}>
+              <a className="contact-method" href={`tel:${hotel.phone.tel}`}>
                 <span className="round-icon"><Phone size={17} /></span>
-                <span><small>Call The Heritage</small><strong>{displayPhone}</strong></span>
+                <span><small>Call The Heritage</small><strong>{hotel.phone.display}</strong></span>
                 <ArrowUpRight size={17} />
               </a>
               <WhatsAppButton
@@ -363,18 +339,18 @@ function App() {
               </WhatsAppButton>
               <a className="contact-method" href={mapsUrl} target="_blank" rel="noreferrer">
                 <span className="round-icon"><MapPin size={17} /></span>
-                <span><small>Visit us</small><strong>Sanjarpur, Khand Wari,<br />Azamgarh, Uttar Pradesh 223227</strong></span>
+                <span><small>Visit us</small><strong>{hotel.address.full}</strong></span>
                 <ArrowUpRight size={17} />
               </a>
               <div className="map-card">
                 <iframe
                   title="Map showing the Sanjarpur, Azamgarh area"
-                  src={`https://maps.google.com/maps?q=${encodeURIComponent(`Sanjarpur, Khand Wari, Azamgarh, Uttar Pradesh 223227`)}&output=embed`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(hotel.address.full)}&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
                 />
-                <a href={mapsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14} /></a>
+                <a href={directionsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14} /></a>
               </div>
             </div>
             <form className="contact-form reveal" onSubmit={(event) => sendForm(event, 'contact')}>
@@ -405,20 +381,20 @@ function App() {
         <div className="footer-main">
           <a className="brand footer-brand" href="#top">
             <span className="brand-mark"><Flower2 size={26} strokeWidth={1.2} /></span>
-            <span className="brand-copy"><span className="brand-name">The Heritage</span><span className="brand-subtitle">MARRIAGE HALL & HOTEL</span></span>
+            <span className="brand-copy"><span className="brand-name">{hotel.shortName}</span><span className="brand-subtitle">{hotel.businessLine}</span></span>
           </a>
           <p>For stays and celebrations<br />in Sanjarpur, Azamgarh.</p>
-          <a className="footer-phone" href={`tel:${phoneNumber}`}>{displayPhone}<ArrowUpRight size={15} /></a>
+          <a className="footer-phone" href={`tel:${hotel.phone.tel}`}>{hotel.phone.display}<ArrowUpRight size={15} /></a>
           <a href="#top" className="back-top">Back to top <ArrowDown size={14} /></a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} The Heritage Marriage Hall & Hotel</span>
-          <span>Unofficial demo website · Not an official property website</span>
+          <span>© {new Date().getFullYear()} {hotel.name}</span>
+          <span>{hotel.demoNotice} · Not an official property website</span>
           <span>Imagery is illustrative; property details to be confirmed.</span>
         </div>
       </footer>
 
-      <a className="mobile-whatsapp" href={`https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent('Hello The Heritage, I would like to make an enquiry.')}`} target="_blank" rel="noreferrer">
+      <a className="mobile-whatsapp" href={`https://wa.me/${hotel.phone.whatsapp}?text=${encodeURIComponent('Hello The Heritage, I would like to make an enquiry.')}`} target="_blank" rel="noreferrer">
         <MessageCircle size={18} /> Enquire on WhatsApp
       </a>
     </>
