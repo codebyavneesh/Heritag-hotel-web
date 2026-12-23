@@ -132,9 +132,9 @@ function App() {
           <div className="hero-content">
             <div className="hero-kicker"><span /> SANJARPUR · AZAMGARH <span /></div>
             <h1 id="hero-heading">Where Comfort<br />Meets <em>Celebration</em></h1>
-            <p>Experience comfortable stays and memorable celebrations at The Heritage, Sanjarpur, Azamgarh.</p>
+            <p>Experience exceptional hospitality and unforgettable celebrations at The Heritage.</p>
             <div className="hero-actions">
-              <a className="button button-light" href="#stay">Explore Our Rooms <ArrowDownRight size={17} /></a>
+              <a className="button button-light" href="#stay">Explore Rooms <ArrowDownRight size={17} /></a>
               <a className="button button-outline-light" href="#celebrate">Plan Your Celebration <ArrowUpRight size={16} /></a>
             </div>
           </div>
@@ -206,7 +206,7 @@ function App() {
             </div>
             <div className="room-form-fields">
               <label>Your name<input name="customer_name" type="text" autoComplete="name" placeholder="Your full name" required /></label>
-              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[+\d\s()-]{8,18}" placeholder="+91 00000 00000" required /></label>
+              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[\d\s\(\)\+\-]{8,18}" placeholder="+91 00000 00000" required /></label>
               <label>Check-in date<input name="check_in_date" type="date" /></label>
               <label>Check-out date<input name="check_out_date" type="date" /></label>
               <label>Guests<input name="guests" type="number" min="1" placeholder="Number of guests" /></label>
@@ -252,7 +252,7 @@ function App() {
             <div className="form-topline"><span>YOUR CELEBRATION ENQUIRY</span><span>01 — 06</span></div>
             <div className="form-grid">
               <label>Customer name<input name="customer_name" type="text" autoComplete="name" placeholder="Your full name" required /></label>
-              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[+\d\s()-]{8,18}" placeholder="+91 00000 00000" required /></label>
+              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[\d\s\(\)\+\-]{8,18}" placeholder="+91 00000 00000" required /></label>
               <label>Event type
                 <span className="select-wrap"><select name="event_type" defaultValue="" required>
                   <option value="" disabled>Select an occasion</option>
@@ -357,7 +357,7 @@ function App() {
               <span className="section-index">A QUICK NOTE</span>
               <h3>How can we help?</h3>
               <label>Your name<input name="customer_name" type="text" autoComplete="name" placeholder="Your name" required /></label>
-              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[+\d\s()-]{8,18}" placeholder="+91 00000 00000" required /></label>
+              <label>Phone number<input name="phone_number" type="tel" inputMode="tel" autoComplete="tel" pattern="[\d\s\(\)\+\-]{8,18}" placeholder="+91 00000 00000" required /></label>
               <label>Your message<textarea name="message" rows="4" placeholder="Tell us what you are looking for..." required /></label>
               <button className="button button-dark form-submit" type="submit">Prepare enquiry <ArrowUpRight size={16} /></button>
               <p className="form-privacy">Opens WhatsApp with your message. The team will respond directly.</p>
